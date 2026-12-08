@@ -7,12 +7,12 @@
 <link rel="icon" type="image/svg+xml" href="img/simbolo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Serif+Display&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Serif+Display&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 /* VOICE: acolhedora e elegante, uma noite de lançamento
    IDEA: a página é um dia passando — luz de manhã (Florescer), meia-noite (Lamparinas), dia de trabalho (Mentoria); o fundo muda de cor com a rolagem
    PICTURE: retrato real da Kelly; na meia-noite, uma lamparina que o leitor carrega e que ilumina o texto
-   COLOUR and TYPE: identidade do Lamparinas — vinho #4a1729, vinho profundo #3a1020, pêssego #f3cba8, âmbar da chama #e9a774, dourado #ffcf8a, barro #a4532d; Florescer em champanhe #f4e2cf; Cormorant nos títulos, Inter no texto, Mrs Saint Delafield na assinatura
+   COLOUR and TYPE: identidade do Lamparinas — vinho #4a1729, vinho profundo #3a1020, pêssego #f3cba8, âmbar da chama #e9a774, dourado #ffcf8a, barro #a4532d; Florescer em champanhe #f4e2cf; Cormorant nos títulos, Inter no texto, Great Vibes na assinatura
    LAYOUT: um só fundo contínuo que troca de cor; trilha da mentoria em abas; barra de compra fixa no celular */
 :root{color-scheme:dark;--bg:#4e2239;--bg2:#3b1729;--ink:#fbe9dc;--mute:#e0bfae;--line:#714058;--card:#5e2c46;--brown:#e9a774;--gold:#ffcf8a;--clay:#a4532d;--champ:#f4e2cf;--deep:#2a0f1d;--pink:#a7476d;--teal:#5f8783;--teal-d:#45686a;--rose:#e9b9bf;--wine:#53273e;--night:#1b0912;--peach:#f6c9ad;--cur-bg:var(--bg);--cur-ink:var(--ink)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -35,7 +35,7 @@ img{display:block;max-width:100%}a{color:inherit}
 .js [data-r]{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js [data-r=left]{transform:translateX(-44px)}.js [data-r=right]{transform:translateX(44px)}.js [data-r=zoom]{transform:scale(.93)}
 .js [data-r].in{opacity:1;transform:none}
-.js .sig{clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.6,.1,.2,1) .5s}.js .sig.in{clip-path:inset(0 -10% 0 0)}
+.js .sig{clip-path:inset(-40% 100% -40% -5%);transition:clip-path 1.8s cubic-bezier(.6,.1,.2,1) .5s}.js .sig.in{clip-path:inset(-40% -10% -40% -5%)}
 html:not(.js) body{background:#4e2239;color:#fbe9dc}html:not(.js) .flo{background:#f4e2cf;color:#4a1729}html:not(.js) .midnight{background:#22090f}html:not(.js) .lam{background:#53273e}html:not(.js) .trf{background:#a7476d}html:not(.js) .final,html:not(.js) footer{background:#2b0a16}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-r],.js .sig{opacity:1!important;transform:none!important;clip-path:none!important}}
 </style>
@@ -65,7 +65,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
 <style>
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
 .hero h1{font-size:clamp(50px,7.4vw,100px)}
-.hero .sig{white-space:nowrap;font-family:"Mrs Saint Delafield",cursive;color:var(--brown);font-size:clamp(64px,8vw,112px);line-height:.8;margin:4px 0 22px clamp(0px,6vw,90px);font-weight:400}
+.hero .sig{white-space:nowrap;font-family:"Great Vibes",cursive;color:var(--brown);font-size:clamp(46px,6vw,80px);line-height:1.25;padding:.05em 0;margin:2px 0 18px clamp(0px,4vw,60px);font-weight:400}
 .hero .lead{font-size:19px;color:var(--mute);margin-bottom:28px}
 .seasons{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
 .seasons a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:8px 16px 8px 8px;border-radius:999px;background:var(--card);font-size:14.5px;transition:transform .25s}
@@ -215,7 +215,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
 .trf h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(42px,5.6vw,84px);overflow-wrap:anywhere;line-height:.9;letter-spacing:-.01em}
 .trf h2 small{display:block;font-family:"Cormorant Garamond",serif;font-size:.26em;letter-spacing:.02em;margin:10px 0 22px;opacity:.92}
 .trf .lead{opacity:.95}
-.trf .tag{font-family:"Mrs Saint Delafield",cursive;font-size:clamp(40px,5vw,58px);line-height:1;margin:6px 0 18px;color:#ffe3ee}
+.trf .tag{font-family:"Great Vibes",cursive;font-size:clamp(32px,4vw,46px);line-height:1.25;margin:6px 0 18px;color:#ffe3ee}
 .quote{margin:0 0 22px;padding:14px 18px;border-left:2px solid #ffe3ee;background:rgba(255,255,255,.08);border-radius:0 12px 12px 0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;line-height:1.35;max-width:46ch}.quote cite{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:13px;margin-top:6px;opacity:.85}
 .trf .btn-p{background:#fff;color:#7c2b4c}.trf .btn-p:hover{background:#ffe3ee}
 .bfly{position:absolute;width:44px;height:36px;pointer-events:none;offset-rotate:auto 90deg;animation:fly var(--t) linear infinite;animation-delay:var(--dl)}
@@ -382,7 +382,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
 <style>
 .final{text-align:center}
 .final h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.03em;margin-bottom:8px}
-.final .sig{font-family:"Mrs Saint Delafield",cursive;color:var(--brown);margin:0 0 18px;font-size:clamp(56px,7vw,92px);line-height:.9}
+.final .sig{font-family:"Great Vibes",cursive;color:var(--brown);margin:0 0 18px;font-size:clamp(44px,5.6vw,72px);line-height:1.25}
 .final p{margin:0 auto 28px;opacity:.82}
 .final .cta{justify-content:center}
 .final .mark{width:64px;height:80px;margin:0 auto 18px;filter:drop-shadow(0 0 18px rgba(255,190,110,.45));animation:glowp 3s ease-in-out infinite}
