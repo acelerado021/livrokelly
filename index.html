@@ -210,8 +210,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
 
 <style>
 .trf{color:#fff;position:relative;overflow:hidden}
-.trf .wrap{grid-template-columns:1.1fr .9fr;position:relative}
-.trf h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(58px,8.4vw,112px);line-height:.9;letter-spacing:-.01em}
+.trf .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);position:relative}
+.trf h2 .m{color:#ffd3e4}
+.trf h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(42px,5.6vw,84px);overflow-wrap:anywhere;line-height:.9;letter-spacing:-.01em}
 .trf h2 small{display:block;font-family:"Cormorant Garamond",serif;font-size:.26em;letter-spacing:.02em;margin:10px 0 22px;opacity:.92}
 .trf .lead{opacity:.95}
 .trf .tag{font-family:"Mrs Saint Delafield",cursive;font-size:clamp(40px,5vw,58px);line-height:1;margin:6px 0 18px;color:#ffe3ee}
@@ -232,7 +233,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
   <div class="wrap">
   <div>
     <span class="pill">40 dias com 40 mulheres da Bíblia</span>
-    <h2>Transformadas<small>40 devocionais, uma mulher da Bíblia por dia</small></h2>
+    <h2 aria-label="Transformadas">Transfor<span class="m">madas</span><small>40 devocionais, uma mulher da Bíblia por dia</small></h2>
     <p class="lead">Dia após dia, você conhece a história de mulheres reais, com medos, desafios, fé e jornadas marcadas pela intervenção divina. Força na fraqueza, beleza na dor e propósito nas reviravoltas: cada página revela como Deus transforma vidas comuns em histórias extraordinárias.</p>
     <p class="tag">Uma jornada de transformação em você!</p>
     <blockquote class="quote">“Este livro é como um espelho delicado: você não apenas lê, mas se vê nele.”<cite>Pra. Talitha Pereira</cite></blockquote>
