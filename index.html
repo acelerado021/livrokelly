@@ -11,21 +11,22 @@
 /* VOICE: acolhedora e elegante, uma noite de lançamento
    IDEA: a página é um dia passando — luz de manhã (Florescer), meia-noite (Lamparinas), dia de trabalho (Mentoria); o fundo muda de cor com a rolagem
    PICTURE: retrato real da Kelly; na meia-noite, uma lamparina que o leitor carrega e que ilumina o texto
-   COLOUR and TYPE: bege #e8ddcd / café #3b2a1f, verde-água #5f8783 + rosa #e9b9bf, vinho #4a1729 + pêssego #f3cba8; Inter, DM Serif Display, Cormorant, Mrs Saint Delafield
+   COLOUR and TYPE: identidade do Lamparinas — vinho #4a1729, vinho profundo #3a1020, pêssego #f3cba8, âmbar da chama #e9a774, dourado #ffcf8a, barro #a4532d; Florescer em champanhe #f4e2cf; Cormorant nos títulos, Inter no texto, Mrs Saint Delafield na assinatura
    LAYOUT: um só fundo contínuo que troca de cor; trilha da mentoria em abas; barra de compra fixa no celular */
-:root{color-scheme:light dark;--bg:light-dark(#e8ddcd,#3b2a1f);--ink:light-dark(#2f2118,#f6ecdf);--mute:light-dark(#6b5848,#dcc8b3);--line:light-dark(#d2c2ab,#57412f);--card:light-dark(#f4ece0,#47342a);--brown:light-dark(#8d4a26,#e7b48c);--deep:#4a3324;--teal:#5f8783;--teal-d:#45686a;--rose:#e9b9bf;--wine:#4a1729;--night:#22090f;--peach:#f3cba8;--cur-bg:var(--bg);--cur-ink:var(--ink)}
+:root{color-scheme:dark;--bg:#4e2239;--bg2:#3b1729;--ink:#fbe9dc;--mute:#e0bfae;--line:#714058;--card:#5e2c46;--brown:#e9a774;--gold:#ffcf8a;--clay:#a4532d;--champ:#f4e2cf;--deep:#2a0f1d;--pink:#a7476d;--teal:#5f8783;--teal-d:#45686a;--rose:#e9b9bf;--wine:#53273e;--night:#1b0912;--peach:#f6c9ad;--cur-bg:var(--bg);--cur-ink:var(--ink)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--cur-bg);color:var(--cur-ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;transition:background-color .9s ease,color .9s ease}
-h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-weight:500}
+h1,h2,h3{margin:0;line-height:1.02;text-wrap:balance;font-weight:500;font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:-.01em}
+.combo h3,.tab b,.mod h3{font-family:Inter,system-ui,sans-serif}
 p{margin:0 0 1em;max-width:62ch}
 img{display:block;max-width:100%}a{color:inherit}
 .band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
 .wrap{max-width:1180px;margin:0 auto}
 .kicker{font-size:14px;font-weight:500;opacity:.75;margin-bottom:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;font-weight:500;text-decoration:none;border-radius:999px;transition:transform .25s,background .25s,color .25s;border:0;font:inherit;cursor:pointer}
-.btn:hover{transform:translateY(-2px)}.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(255,190,110,.45)}.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
 .btn-k{background:var(--cur-ink);color:var(--cur-bg)}.btn-o{border:1.5px solid currentColor;background:transparent;color:inherit}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:8px 0 20px}
@@ -34,7 +35,7 @@ img{display:block;max-width:100%}a{color:inherit}
 .js [data-r=left]{transform:translateX(-44px)}.js [data-r=right]{transform:translateX(44px)}.js [data-r=zoom]{transform:scale(.93)}
 .js [data-r].in{opacity:1;transform:none}
 .js .sig{clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.6,.1,.2,1) .5s}.js .sig.in{clip-path:inset(0 -10% 0 0)}
-html:not(.js) .flo{background:#5f8783}html:not(.js) .midnight{background:#22090f}html:not(.js) .lam{background:#4a1729}html:not(.js) .final,html:not(.js) footer{background:#4a3324;color:#f6ecdf}
+html:not(.js) body{background:#4e2239;color:#fbe9dc}html:not(.js) .flo{background:#f4e2cf;color:#4a1729}html:not(.js) .midnight{background:#22090f}html:not(.js) .lam{background:#53273e}html:not(.js) .trf{background:#a7476d}html:not(.js) .final,html:not(.js) footer{background:#2b0a16}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-r],.js .sig{opacity:1!important;transform:none!important;clip-path:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -42,7 +43,7 @@ html:not(.js) .flo{background:#5f8783}html:not(.js) .midnight{background:#22090f
 <body>
 
 <style>
-.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--brown);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--clay),var(--brown),var(--gold));box-shadow:0 0 12px var(--gold);transform-origin:0 50%;transform:scaleX(0);z-index:30}
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--cur-bg) 86%,transparent);backdrop-filter:blur(12px);transition:background-color .9s,box-shadow .3s}
 nav.sc{box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
@@ -54,13 +55,13 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
 <div class="prog" id="prog"></div>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#topo">Kelly Petrucci</a>
-  <div class="links"><a href="#sobre">Quem sou eu</a><a href="#florescer">Florescer</a><a href="#lamparinas">Lamparinas</a><a href="#mentoria">Mentoria</a><a href="#contato">Contato</a></div>
+  <div class="links"><a href="#sobre">Quem sou eu</a><a href="#livros">Livros</a><a href="#mentoria">Mentoria</a><a href="#contato">Contato</a></div>
   <button class="btn btn-k" id="navcart" style="min-height:42px;padding:0 18px">Sacola <span class="cnt">0</span></button>
 </div></nav>
 
 <style>
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(44px,6.6vw,88px);letter-spacing:-.035em}
+.hero h1{font-size:clamp(50px,7.4vw,100px)}
 .hero .sig{white-space:nowrap;font-family:"Mrs Saint Delafield",cursive;color:var(--brown);font-size:clamp(64px,8vw,112px);line-height:.8;margin:4px 0 22px clamp(0px,6vw,90px);font-weight:400}
 .hero .lead{font-size:19px;color:var(--mute);margin-bottom:28px}
 .seasons{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
@@ -73,12 +74,15 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
 .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
 .arch{position:absolute;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
 .arch path{fill:none;stroke:var(--brown);stroke-width:.35}
-.glow{position:absolute;inset:8% -6% 0;z-index:-2;background:radial-gradient(closest-side,color-mix(in srgb,var(--brown) 35%,transparent),transparent);filter:blur(30px);animation:breathe 7s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.08);opacity:.7}}
+.glow{position:absolute;inset:4% -10% -4%;z-index:-2;background:radial-gradient(closest-side,rgba(255,190,110,.42),rgba(233,167,116,.12) 60%,transparent);filter:blur(28px);animation:flicker 3.2s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:.85;transform:scale(1)}20%{opacity:1;transform:scale(1.04)}35%{opacity:.75}60%{opacity:.95;transform:scale(.98)}80%{opacity:.8;transform:scale(1.03)}}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero{position:relative}.hero .wrap{position:relative;z-index:1}
 .fc{position:absolute;z-index:2;width:clamp(64px,9vw,98px);display:block;transform:translate(calc(var(--mx,0)*var(--k)),calc(var(--my,0)*var(--k)))}
 .fc img{width:100%;border-radius:4px;box-shadow:0 18px 30px -12px rgba(0,0,0,.6);animation:float 6s ease-in-out infinite}
 .fc1{left:-8%;top:14%;--k:-18px}.fc1 img{rotate:-10deg}
-.fc2{right:-7%;top:46%;--k:22px}.fc2 img{rotate:8deg;animation-delay:-3s}
+.fc2{right:-7%;top:40%;--k:22px}.fc2 img{rotate:8deg;animation-delay:-3s}
+.fc3{left:-4%;top:62%;--k:-12px;width:clamp(56px,7.5vw,84px)}.fc3 img{rotate:6deg;animation-delay:-1.5s}
 @keyframes float{50%{translate:0 -12px}}
 .fc:hover img{animation-play-state:paused;scale:1.06}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
@@ -95,18 +99,18 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
 .arch path{stroke-dasharray:1;transition:stroke-dashoffset 2.4s cubic-bezier(.6,.1,.2,1) .6s}
 .js .hero:not(.go) .fc,.js .hero:not(.go) .seal{opacity:0;scale:.6}
 .js .hero .fc,.js .hero .seal{transition:opacity .7s,scale .9s cubic-bezier(.3,1.6,.5,1),transform .3s ease-out}
-.js .hero .fc1{transition-delay:1.3s,1.3s,0s}.js .hero .fc2{transition-delay:1.5s,1.5s,0s}.js .hero .seal{transition-delay:1.7s,1.7s,0s}
+.js .hero .fc1{transition-delay:1.3s,1.3s,0s}.js .hero .fc2{transition-delay:1.5s,1.5s,0s}.js .hero .fc3{transition-delay:1.65s,1.65s,0s}.js .hero .seal{transition-delay:1.7s,1.7s,0s}
 .seasons .ic{width:30px;height:40px;border-radius:3px;object-fit:cover;flex:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .seasons .mi{width:34px;height:34px;border-radius:50%;background:var(--brown);display:grid;place-items:center;flex:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.seasons .mi svg{width:18px;height:18px;stroke:#fff}
+.seasons .mi svg{width:18px;height:18px;stroke:#2b0a16}
 .seasons a{padding:6px 16px 6px 8px}
 .seasons a:hover .ic,.seasons a:hover .mi{transform:rotate(-8deg) scale(1.12)}
 @media (prefers-reduced-motion:reduce){.js .hero .w>span,.js .hero .frame,.js .hero .zm,.js .hero .arch path,.js .hero .fc,.js .hero .seal{transform:none!important;clip-path:none!important;stroke-dashoffset:0!important;opacity:1!important;scale:1!important}}
 .seal{position:absolute;left:-18px;bottom:28px;background:var(--card);padding:12px 18px;border-radius:14px;box-shadow:0 14px 30px -14px rgba(0,0,0,.4);font-size:14px;line-height:1.35}
 .seal b{display:block;font-size:15px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.photo{max-width:320px;order:-1}.seal{left:0}.fc1{left:-12%}.fc2{right:-12%}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.photo{max-width:320px;order:-1}.seal{left:0}.fc1{left:-12%}.fc2{right:-12%}.fc3{left:-10%}}
 </style>
-<header class="band hero" id="topo" data-bg="var(--bg)" data-ink="var(--ink)"><div class="wrap">
+<header class="band hero" id="topo" data-bg="var(--bg)" data-ink="var(--ink)"><canvas id="embers" aria-hidden="true"></canvas><div class="wrap">
   <div>
     <div class="kicker">Escritora e mentora de mulheres</div>
     <h1>Livros e mentoria para quem quer florescer e liderar</h1>
@@ -115,7 +119,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
     <div class="cta"><a class="btn btn-k" href="#livros">Conhecer os livros</a><a class="btn btn-o" href="#mentoria">Mentoria Gestão Ministerial</a></div>
     <div class="seasons">
       <a href="#florescer"><img class="ic" src="img/capa-florescer.jpg" alt="">Florescer</a>
-      <a href="#lamparinas"><img class="ic" src="img/capa-lamparinas.jpg" alt="">Lamparinas, devocional de 30 dias</a>
+      <a href="#transformadas"><img class="ic" src="img/capa-transformadas.jpg" alt="">Transformadas</a>
+      <a href="#lamparinas"><img class="ic" src="img/capa-lamparinas.jpg" alt="">Lamparinas</a>
       <a href="#mentoria"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-5h6v5"/></svg></span>Mentoria, 15 aulas</a>
     </div>
   </div>
@@ -125,6 +130,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
     <div class="frame"><div class="zm"><img src="img/kelly.jpg" alt="Kelly Petrucci sorrindo, com as mãos sob o queixo"></div></div>
     <a class="fc fc1" href="#florescer" aria-label="Ver o livro Florescer"><img src="img/capa-florescer.jpg" alt=""></a>
     <a class="fc fc2" href="#lamparinas" aria-label="Ver o devocional Lamparinas"><img src="img/capa-lamparinas.jpg" alt=""></a>
+    <a class="fc fc3" href="#transformadas" aria-label="Ver o livro Transformadas"><img src="img/capa-transformadas.jpg" alt=""></a>
     <div class="seal"><b>Vitória, ES</b>PIB Jardim Camburi</div>
   </div>
 </div></header>
@@ -141,14 +147,14 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
 @media(max-width:860px){.sobre .wrap{grid-template-columns:1fr}}
 @media(max-width:460px){.sobre li{flex-direction:column;gap:2px}}
 </style>
-<section class="band sobre" id="sobre" data-bg="var(--bg)" data-ink="var(--ink)"><div class="wrap">
+<section class="band sobre" id="sobre" data-bg="var(--bg2)" data-ink="var(--ink)"><div class="wrap">
   <div>
     <div class="kicker">Quem sou eu</div>
     <h2>Sensibilidade artística com organização estratégica</h2>
-    <p>Atuo na liderança cristã em Vitória, no Espírito Santo. Sou gestora ministerial e ministra de música na Primeira Igreja Batista em Jardim Camburi, onde também coordeno o Ministério de Mulheres.</p>
-    <p>Formada pelo Instituto Haggai, uno o cuidado com as pessoas a ferramentas práticas de gestão, nos livros, nos encontros com mulheres e na mentoria para líderes.</p>
+    <p>Sou escritora, ministra de música e gestora de ministérios, nascida em Governador Valadares (MG). Sirvo na Primeira Igreja Batista de Jardim Camburi, em Vitória (ES), onde coordeno o Ministério de Mulheres Vitoriosas.</p>
+    <p>Formada em Música Sacra pelo Seminário Teológico Batista do Sul do Brasil e em Gestão de Pessoas e Comunicação no Instituto Internacional Haggai. Sou casada com o pastor Marcos Petrucci e mãe de Davi e Larissa. Por meio dos livros e encontros, inspiro mulheres de todo o Brasil a viverem uma fé autêntica, profunda e cheia de propósito.</p>
     <ul>
-      <li><b>Escritora</b><span>Florescer e Lamparinas</span></li>
+      <li><b>Escritora</b><span>Florescer, Transformadas e Lamparinas</span></li>
       <li><b>Mentora</b><span>de mulheres e de líderes ministeriais</span></li>
       <li><b>Ministério</b><span>Gestora ministerial e ministra de música na PIBJC</span></li>
     </ul>
@@ -169,26 +175,26 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
 .tilt{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .tilt img{width:100%;border-radius:6px;box-shadow:0 34px 60px -28px rgba(0,0,0,.6)}
 .tilt .tiny{position:absolute;right:-14px;bottom:-26px;width:34%;border:6px solid #fff;border-radius:6px;box-shadow:0 16px 30px -12px rgba(0,0,0,.5);transform:translateZ(40px)}
-.flo{color:#fff}
-.flo h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(68px,9.5vw,128px);line-height:.8;letter-spacing:-.02em;margin-bottom:24px}
+.flo{color:#4a1729}.flo .lead{color:#5e2a3a}
+.flo h2{color:#4a1729;font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(68px,9.5vw,128px);line-height:.8;letter-spacing:-.02em;margin-bottom:24px}
 .flo h2 span{display:block}
 .js .flo h2 span{opacity:0;transform:translateY(.4em) rotate(-4deg);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .flo h2.in span{opacity:1;transform:none}
 .flo h2 span:nth-child(2){transition-delay:.15s!important;padding-left:.35em}.flo h2 span:nth-child(3){transition-delay:.3s!important;padding-left:.7em}
-.flo .btn-p{background:#fff;color:var(--teal-d)}.flo .btn-p:hover{background:var(--rose)}
+.flo .btn-p{background:#4a1729;color:var(--peach)}.flo .btn-p:hover{background:#6a2239}
 .pill{display:inline-block;background:var(--rose);color:#3d2a2c;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;margin-bottom:20px}
 #petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #petals i{position:absolute;top:-30px;width:14px;height:11px;background:var(--rose);border-radius:80% 0 80% 0;opacity:.85;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(var(--dx),calc(100vh + 60px)) rotate(540deg)}}
 @media(max-width:860px){.book .wrap{grid-template-columns:1fr}.art{max-width:440px}}
 </style>
-<section class="band livros-head" id="livros" data-bg="var(--bg)" data-ink="var(--ink)"><div class="wrap">
+<section class="band livros-head" id="livros" data-bg="var(--bg2)" data-ink="var(--ink)"><div class="wrap">
   <div class="kicker">Livros</div>
   <h2>Leituras para cuidar do coração</h2>
-  <p>Dois livros escritos para caminhar ao lado de mulheres na fé: um para a estação de florescer, outro para as noites de espera.</p>
+  <p>Três livros para caminhar ao lado de mulheres na fé: um para a estação de florescer, outro para conhecer 40 mulheres da Bíblia e um para as noites de espera.</p>
 </div></section>
 
-<section class="band book flo" id="florescer" data-bg="#5f8783" data-ink="#ffffff" style="position:relative"><div id="petals" aria-hidden="true"></div><div class="wrap" style="position:relative">
+<section class="band book flo" id="florescer" data-bg="#f4e2cf" data-ink="#53273e" style="position:relative"><div id="petals" aria-hidden="true"></div><div class="wrap" style="position:relative">
   <div class="art"><div class="tilt">
     <img src="img/florescer-capa.jpg" alt="Capa do livro Florescer, verde-água com flores de cerejeira rosa">
     <img class="tiny" src="img/florescer-mao.jpg" alt="Livro Florescer na mão de uma leitora">
@@ -200,6 +206,40 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
     <div class="price"><b id="p-florescer"></b><span>+ frete</span></div>
     <div class="cta"><a class="btn btn-p" data-add="florescer" href="#checkout">Quero o meu Florescer</a></div>
   </div>
+</div></section>
+
+<style>
+.trf{color:#fff;position:relative;overflow:hidden}
+.trf .wrap{grid-template-columns:1.1fr .9fr;position:relative}
+.trf h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(58px,8.4vw,112px);line-height:.9;letter-spacing:-.01em}
+.trf h2 small{display:block;font-family:"Cormorant Garamond",serif;font-size:.26em;letter-spacing:.02em;margin:10px 0 22px;opacity:.92}
+.trf .lead{opacity:.95}
+.trf .tag{font-family:"Mrs Saint Delafield",cursive;font-size:clamp(40px,5vw,58px);line-height:1;margin:6px 0 18px;color:#ffe3ee}
+.trf .btn-p{background:#fff;color:#7c2b4c}.trf .btn-p:hover{background:#ffe3ee}
+.bfly{position:absolute;width:44px;height:36px;pointer-events:none;offset-rotate:auto 90deg;animation:fly var(--t) linear infinite;animation-delay:var(--dl)}
+.bfly svg{width:100%;height:100%}
+.bfly .wl,.bfly .wr{transform-box:fill-box;animation:flap .32s ease-in-out infinite alternate}
+.bfly .wl{transform-origin:100% 50%}.bfly .wr{transform-origin:0 50%}
+@keyframes flap{to{transform:scaleX(.25)}}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+@media(max-width:860px){.trf .wrap{grid-template-columns:1fr}.trf .art{order:-1}}
+@media (prefers-reduced-motion:reduce){.bfly{display:none}}
+</style>
+<section class="band book trf" id="transformadas" data-bg="#a7476d" data-ink="#ffffff">
+  <div class="bfly" style="offset-path:path('M-60 120 C 200 20, 420 260, 700 120 S 1200 60, 1600 220');--t:16s;--dl:-2s" aria-hidden="true"><svg viewBox="0 0 44 36"><path class="wl" d="M22 18 C14 2 0 2 2 12 C3 20 12 22 22 18Z M22 19 C12 22 6 32 12 34 C17 35 20 26 22 19Z" fill="#f6c6d9"/><path class="wr" d="M22 18 C30 2 44 2 42 12 C41 20 32 22 22 18Z M22 19 C32 22 38 32 32 34 C27 35 24 26 22 19Z" fill="#f6c6d9"/><rect x="21" y="10" width="2" height="18" rx="1" fill="#5a1f38"/></svg></div>
+  <div class="bfly" style="offset-path:path('M1500 500 C 1100 300, 900 640, 500 420 S -40 300, -120 520');--t:22s;--dl:-9s;scale:.75" aria-hidden="true"><svg viewBox="0 0 44 36"><path class="wl" d="M22 18 C14 2 0 2 2 12 C3 20 12 22 22 18Z M22 19 C12 22 6 32 12 34 C17 35 20 26 22 19Z" fill="#fff"/><path class="wr" d="M22 18 C30 2 44 2 42 12 C41 20 32 22 22 18Z M22 19 C32 22 38 32 32 34 C27 35 24 26 22 19Z" fill="#fff"/><rect x="21" y="10" width="2" height="18" rx="1" fill="#5a1f38"/></svg></div>
+  <div class="wrap">
+  <div>
+    <span class="pill">40 dias com 40 mulheres da Bíblia</span>
+    <h2>Transformadas<small>40 devocionais, uma mulher da Bíblia por dia</small></h2>
+    <p class="lead">Dia após dia, você conhece a história de mulheres reais, com medos, desafios, fé e jornadas marcadas pela intervenção divina. Força na fraqueza, beleza na dor e propósito nas reviravoltas: cada página revela como Deus transforma vidas comuns em histórias extraordinárias.</p>
+    <p class="tag">Uma jornada de transformação em você!</p>
+    <div class="price"><b id="p-transformadas"></b><span>+ frete</span></div>
+    <div class="cta"><a class="btn btn-p" data-add="transformadas" href="#checkout">Quero o meu Transformadas</a></div>
+  </div>
+  <div class="art"><div class="tilt">
+    <img src="img/capa-transformadas.jpg" alt="Capa do livro Transformadas: perfil de mulher com borboletas rosa">
+  </div></div>
 </div></section>
 
 <style>
@@ -222,10 +262,16 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
 .lam h2.lp span:nth-child(2){transition-delay:.12s}.lam h2.lp span:nth-child(3){transition-delay:.24s}.lam h2.lp span:nth-child(4){transition-delay:.36s}.lam h2.lp em{transition-delay:.55s}
 .lam h2 em{display:block;text-transform:none;font-style:italic;font-size:.5em;margin:6px 0 22px}
 .lam .btn-p{background:var(--peach);color:var(--wine)}.lam .btn-p:hover{background:#fff}
+.mov{margin:4px 0 22px}.mov>span{font-size:14px;opacity:.8}
+.mov ol{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:m}
+.mov li{counter-increment:m;border:1px solid color-mix(in srgb,var(--peach) 45%,transparent);border-radius:999px;padding:6px 14px 6px 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+.mov li::before{content:counter(m);width:22px;height:22px;border-radius:50%;background:var(--peach);color:#53273e;font-size:12px;font-weight:600;display:grid;place-items:center}
+.js .mov li{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}.js .mov.in li{opacity:1;transform:none}
+.mov li:nth-child(2){transition-delay:.12s}.mov li:nth-child(3){transition-delay:.24s}.mov li:nth-child(4){transition-delay:.36s}.mov li:nth-child(5){transition-delay:.48s}
 .lam .ref{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;border-left:1px solid var(--peach);padding-left:16px;margin:22px 0;max-width:46ch}
 @media(max-width:860px){.lam .wrap{grid-template-columns:1fr}.lam .art{order:-1}}
 </style>
-<section class="midnight" id="meianoite" data-bg="#22090f" data-ink="#f3cba8" aria-label="Meia-noite: introdução ao devocional Lamparinas">
+<section class="midnight" id="meianoite" data-bg="#1b0912" data-ink="#f3cba8" aria-label="Meia-noite: introdução ao devocional Lamparinas">
   <div class="band">
     <p class="verse">À meia-noite, ouviu-se um grito<em>“Eis o noivo!”</em></p>
     <small>Mateus 25.6 · a crise só revela o que foi cultivado em secreto</small>
@@ -235,17 +281,19 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
   <div class="hint" id="hint">Mova a lamparina para ler</div>
 </section>
 
-<section class="band book lam" id="lamparinas" data-bg="#4a1729" data-ink="#f3cba8"><div class="wrap">
+<section class="band book lam" id="lamparinas" data-bg="#53273e" data-ink="#f6c9ad"><div class="wrap">
   <div>
     <div class="kicker">Devocional de 30 dias</div>
     <h2 class="lp" aria-label="Lamparinas acesas"><span>Lam</span><span>pa</span><span>ri</span><span>nas</span><em>acesas</em></h2>
-    <p class="lead">Uma jornada de intimidade, vigilância e preparação. Em 30 dias, um convite para fortalecer a intimidade com Deus, cultivar o azeite da fé e manter a lamparina acesa enquanto aguardamos a chegada do Noivo.</p>
-    <p class="ref">Inspirado na parábola das dez virgens, em Mateus 25.1–13.</p>
+    <p class="lead">Toda mulher que já esperou por algo conhece a sensação: no começo, a chama é firme. Depois vem a demora, e é ali que se descobre o que realmente sustenta a luz. A partir da Parábola das Dez Virgens, este devocional mostra que ter lâmpada não basta: é preciso ter óleo, aquela reserva invisível que se forma em silêncio, nos dias comuns.</p>
+    <div class="mov"><span>Cinco movimentos</span><ol><li>O óleo</li><li>O sono</li><li>O grito</li><li>A meia-noite</li><li>O noivo</li></ol></div>
+    <p class="ref">Para ler devagar, orar com calma e escrever o que Deus for colocando na sua lamparina, uma gota de cada vez.</p>
     <div class="price"><b id="p-lamparinas"></b><span>+ frete</span></div>
     <div class="cta"><a class="btn btn-p" data-add="lamparinas" href="#checkout">Quero o meu Lamparinas</a></div>
   </div>
   <div class="art"><div class="tilt">
-    <img src="img/lamparinas-kelly.jpg" alt="Kelly Petrucci com o devocional Lamparinas e uma lamparina acesa">
+    <img src="img/capa-lamparinas.jpg" alt="Capa do devocional Lamparinas: lamparina de barro acesa sobre fundo ameixa">
+    <img class="tiny" src="img/lamparinas-kelly.jpg" alt="Kelly Petrucci com o devocional Lamparinas">
   </div></div>
 </div></section>
 
@@ -255,8 +303,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
 .combo p{color:var(--mute);margin:6px 0 0}
 .combo .price{margin:0;align-items:center;gap:16px}
 .chips{display:flex;flex:none}.chips img{width:58px;height:84px;object-fit:cover;border-radius:3px;box-shadow:0 10px 18px -8px rgba(0,0,0,.5);transition:transform .4s}
-.chips img:first-child{transform:rotate(-6deg)}.chips img:last-child{margin-left:-14px;transform:rotate(5deg)}
-.combo:hover .chips img:first-child{transform:rotate(-12deg) translateX(-6px)}.combo:hover .chips img:last-child{transform:rotate(10deg) translateX(6px)}
+.chips img+img{margin-left:-18px}.chips img:first-child{transform:rotate(-8deg)}.chips img:nth-child(2){transform:translateY(-4px);position:relative;z-index:1}.chips img:last-child{transform:rotate(7deg)}
+.combo:hover .chips img:first-child{transform:rotate(-14deg) translateX(-8px)}.combo:hover .chips img:last-child{transform:rotate(13deg) translateX(8px)}
 .note{font-size:13px;opacity:.7;text-align:center;margin:14px auto 0}
 .combo .wrap{position:relative;overflow:hidden}
 .combo .wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
@@ -265,31 +313,31 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
 .js .combo .chips img:first-child{transform:translateX(-70px) rotate(-30deg);opacity:0}
 .js .combo .chips img:last-child{transform:translateX(70px) rotate(30deg);opacity:0}
 .combo .wrap.in .chips img{opacity:1;transition:transform 1s cubic-bezier(.3,1.5,.5,1) .3s,opacity .6s .3s}
-.combo .wrap.in .chips img:first-child{transform:rotate(-6deg);animation:bob 4s 1.5s ease-in-out infinite}
-.combo .wrap.in .chips img:last-child{transform:rotate(5deg);animation:bob2 4s 1.7s ease-in-out infinite}
+.combo .wrap.in .chips img:nth-child(2){transform:translateY(-4px)}.combo .wrap.in .chips img:first-child{transform:rotate(-8deg);animation:bob 4s 1.5s ease-in-out infinite}
+.combo .wrap.in .chips img:last-child{transform:rotate(7deg);animation:bob2 4s 1.7s ease-in-out infinite}
 @keyframes bob{50%{transform:rotate(-9deg) translateY(-6px)}}@keyframes bob2{50%{transform:rotate(8deg) translateY(-6px)}}
 .combo:hover .wrap.in .chips img{animation-play-state:paused}
-.save{display:inline-block;background:var(--brown);color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;margin-top:10px;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) 1.1s}
+.save{display:inline-block;background:var(--brown);color:#2b0a16;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;margin-top:10px;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) 1.1s}
 .combo .wrap.in .save{transform:scale(1)}
 .combo .price b{display:inline-block}
 .combo .wrap.in .price b{animation:pop .7s 1s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
 </style>
-<section class="band combo" data-bg="var(--bg)" data-ink="var(--ink)" style="padding-bottom:0"><div class="wrap">
-  <div style="display:flex;gap:20px;align-items:center"><div class="chips" aria-hidden="true"><img src="img/capa-florescer.jpg" alt=""><img src="img/capa-lamparinas.jpg" alt=""></div>
-    <div><h3>Combo Florescer + Lamparinas</h3><p>Leve os dois livros juntos com condição especial.</p><span class="save" id="save"></span></div></div>
-  <div class="price"><b id="p-combo"></b><a class="btn btn-k" data-add="combo" href="#checkout">Quero o combo</a></div>
+<section class="band combo" data-bg="var(--bg2)" data-ink="var(--ink)" style="padding-bottom:0"><div class="wrap">
+  <div style="display:flex;gap:20px;align-items:center"><div class="chips" aria-hidden="true"><img src="img/capa-florescer.jpg" alt=""><img src="img/capa-transformadas.jpg" alt=""><img src="img/capa-lamparinas.jpg" alt=""></div>
+    <div><h3>Coleção completa</h3><p>Florescer, Transformadas e Lamparinas juntos, com condição especial.</p><span class="save" id="save"></span></div></div>
+  <div class="price"><b id="p-combo"></b><a class="btn btn-k" data-add="combo" href="#checkout">Quero a coleção</a></div>
 </div><p class="note">Pagamento seguro pela InfinitePay (Pix ou cartão) e envio pelos Correios. Preços de exemplo: substituir pelos valores reais.</p></section>
 
 <style>
-.mentoria h2{font-size:clamp(48px,7vw,88px);letter-spacing:-.035em}
+.mentoria h2{font-size:clamp(54px,7.6vw,96px)}
 .m-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(32px,5vw,52px)}
 .m-top .lead{font-size:18px;color:var(--mute)}
 .trail{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .tabs{display:grid;gap:10px;position:sticky;top:90px}
 .tab{all:unset;cursor:pointer;padding:18px 20px;border-radius:18px;border:1px solid var(--line);transition:background .3s,color .3s}
 .tab b{display:block;font-size:20px;font-weight:500}.tab span{font-size:14px;opacity:.75}
-.tab[aria-selected=true]{background:var(--deep);color:#f6ecdf;border-color:var(--deep)}
+.tab[aria-selected=true]{background:var(--peach);color:#4a1729;border-color:var(--peach)}
 .tab:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
 .lessons{list-style:none;margin:0;padding:0 0 0 34px;position:relative;counter-reset:a var(--start,0)}
 .lessons::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
@@ -331,20 +379,20 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
 <style>
 .final{text-align:center}
 .final h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.03em;margin-bottom:8px}
-.final .sig{font-family:"Mrs Saint Delafield",cursive;color:#e7b48c;margin:0 0 18px;font-size:clamp(56px,7vw,92px);line-height:.9}
+.final .sig{font-family:"Mrs Saint Delafield",cursive;color:var(--brown);margin:0 0 18px;font-size:clamp(56px,7vw,92px);line-height:.9}
 .final p{margin:0 auto 28px;opacity:.82}
 .final .cta{justify-content:center}
-.final .btn-w{background:#e8ddcd;color:#2f2118}
+.final .btn-w{background:var(--peach);color:#4a1729}
 footer{padding:26px max(5vw,18px) 90px;font-size:14px;opacity:.8}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer .fl{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
 .buybar{position:fixed;left:12px;right:12px;bottom:12px;z-index:25;display:none;gap:8px;padding:8px;border-radius:999px;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(10px);box-shadow:0 16px 40px -16px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .buybar.on{transform:none}
 .buybar a{flex:1;min-height:46px;font-size:14.5px;padding:0 12px}
-.buybar .b1{background:var(--teal);color:#fff}.buybar .b2{background:var(--wine);color:var(--peach)}
+.buybar .b1{background:var(--champ);color:#4a1729}.buybar .b2{background:var(--wine);color:var(--peach);border:1px solid var(--line)}
 @media(max-width:700px){.buybar{display:flex}}
 </style>
-<section class="band final" id="contato" data-bg="#4a3324" data-ink="#f6ecdf"><div class="wrap">
+<section class="band final" id="contato" data-bg="#2a0f1d" data-ink="#fbe9dc"><div class="wrap">
   <h2>Vamos começar?</h2>
   <div class="sig" aria-hidden="true">Kelly Petrucci</div>
   <p>Tire suas dúvidas sobre os livros, envios ou a mentoria direto pelo WhatsApp.</p>
@@ -353,14 +401,14 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
     <a class="btn btn-o" href="https://www.instagram.com/kellypetrucci/">@kellypetrucci</a>
   </div>
 </div></section>
-<footer data-bg="#4a3324" data-ink="#f6ecdf"><div class="wrap">
+<footer data-bg="#2a0f1d" data-ink="#fbe9dc"><div class="wrap">
   <span>© 2026 Kelly Petrucci, Vitória, ES</span>
   <span class="fl"><a href="#florescer">Florescer</a><a href="#lamparinas">Lamparinas</a><a href="#mentoria">Mentoria</a><a href="https://gestaoministerial.netlify.app/aluno/login">Área do aluno</a></span>
 </div></footer>
 
 <style>
-.cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:8px;border-radius:999px;background:var(--brown);color:#fff;font-size:12px;font-weight:600;padding:0 6px}
-.buybar .bc{background:#e8ddcd;color:#2f2118;flex:none}
+.cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:8px;border-radius:999px;background:var(--clay);color:#fff;font-size:12px;font-weight:600;padding:0 6px}
+.buybar .bc{background:var(--brown);color:#2b0a16;flex:none}
 .veil{position:fixed;inset:0;background:rgba(20,8,10,.5);backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:opacity .35s}
 .veil.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);z-index:41;background:var(--bg);color:var(--ink);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px -30px rgba(0,0,0,.6)}
@@ -424,20 +472,21 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
     <div class="safe">Pix ou cartão em até 12x pela InfinitePay</div>
   </div>
 </aside>
-<div class="buybar" id="buybar"><a class="btn b1" href="#florescer">Florescer</a><a class="btn b2" href="#lamparinas">Lamparinas</a><button class="btn bc" id="bbcart" aria-label="Abrir sacola">Sacola <span class="cnt">0</span></button></div>
+<div class="buybar" id="buybar"><a class="btn b1" href="#livros">Ver os livros</a><button class="btn bc" id="bbcart" aria-label="Abrir sacola">Sacola <span class="cnt">0</span></button></div>
 
 <script>
 {
   // Configuração: WhatsApp com DDI + DDD, só números (ex.: 5527999999999) e preços reais
-  const CONFIG = { whatsapp: '', precos: { florescer: 'R$ 49,90', lamparinas: 'R$ 49,90', combo: 'R$ 89,90' } };
+  const CONFIG = { whatsapp: '', precos: { florescer: 'R$ 49,90', transformadas: 'R$ 59,90', lamparinas: 'R$ 49,90', combo: 'R$ 139,90' } };
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   $('#p-florescer').textContent = CONFIG.precos.florescer;
   $('#p-lamparinas').textContent = CONFIG.precos.lamparinas;
+  $('#p-transformadas').textContent = CONFIG.precos.transformadas;
   $('#p-combo').textContent = CONFIG.precos.combo;
   { const n = v => Number(String(v).replace(/[^0-9,]/g, '').replace(',', '.')) || 0;
-    const eco = n(CONFIG.precos.florescer) + n(CONFIG.precos.lamparinas) - n(CONFIG.precos.combo);
+    const eco = n(CONFIG.precos.florescer) + n(CONFIG.precos.transformadas) + n(CONFIG.precos.lamparinas) - n(CONFIG.precos.combo);
     const sv = $('#save'); if (eco > 0) sv.textContent = 'Você economiza ' + eco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); else sv.remove(); }
   for (const a of $$('[data-buy]')) {
     const item = a.dataset.buy;
@@ -451,7 +500,8 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
   const P = {
     florescer: { nome: 'Florescer', img: 'img/capa-florescer.jpg', preco: CONFIG.precos.florescer },
     lamparinas: { nome: 'Lamparinas', img: 'img/capa-lamparinas.jpg', preco: CONFIG.precos.lamparinas },
-    combo: { nome: 'Combo Florescer + Lamparinas', img: '', preco: CONFIG.precos.combo }
+    transformadas: { nome: 'Transformadas', img: 'img/capa-transformadas.jpg', preco: CONFIG.precos.transformadas },
+    combo: { nome: 'Coleção completa (3 livros)', img: '', preco: CONFIG.precos.combo }
   };
   const num = v => Number(String(v).replace(/[^0-9,]/g, '').replace(',', '.')) || 0;
   const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -470,7 +520,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
     const n = count();
     $$('.cnt').forEach(c => c.textContent = n);
     const ent = Object.entries(cart).filter(([k, q]) => q > 0 && P[k]);
-    $('#items').innerHTML = ent.length ? ent.map(([k, q]) => `<div class="it">${P[k].img ? `<img src="${P[k].img}" alt="">` : '<span class="sw" style="background:linear-gradient(120deg,var(--teal) 50%,var(--wine) 50%)"></span>'}
+    $('#items').innerHTML = ent.length ? ent.map(([k, q]) => `<div class="it">${P[k].img ? `<img src="${P[k].img}" alt="">` : '<span class="sw" style="background:linear-gradient(120deg,var(--teal) 33%,var(--pink) 33% 66%,var(--wine) 66%)"></span>'}
       <div><b>${esc(P[k].nome)}</b><small>${esc(brl(num(P[k].preco)))}</small></div>
       <div class="qty"><button data-q="${k}" data-d="-1" aria-label="Diminuir ${esc(P[k].nome)}">−</button><span>${q}</span><button data-q="${k}" data-d="1" aria-label="Aumentar ${esc(P[k].nome)}">+</button></div></div>`).join('')
       : '<div class="empty">Sua sacola está vazia.<br>Escolha um dos livros para começar.</div>';
@@ -579,15 +629,41 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
   mark('.duo img', 'zoom', .18);
   mark('.livros-head .wrap > *', '', .1);
   mark('.flo .art', 'left'); mark('.flo .pill,.flo .lead,.flo .price,.flo .cta', '', .1);
-  mark('.lam .art', 'right'); mark('.lam .wrap > div:first-child > :not(h2)', '', .1);
+  mark('.lam .art', 'right'); mark('.lam .wrap > div:first-child > :not(h2):not(.mov)', '', .1);
+  mark('.trf .art', 'right'); mark('.trf .wrap > div:first-child > *', '', .1);
   mark('.combo .wrap', 'zoom');
   mark('.m-top > div', '', .15); mark('.trail', ''); mark('.dif > div', '', .1);
   mark('.final .wrap > h2,.final .wrap > p,.final .cta', '', .12);
-  const seen = $$('[data-r],.sig,.flo h2,.lam h2.lp,#m1');
+  const seen = $$('[data-r],.sig,.flo h2,.lam h2.lp,.mov,#m1');
   if (reduce || !('IntersectionObserver' in window)) seen.forEach(t => t.classList.add('in', 'show'));
   else {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.id === 'm1') e.target.classList.add('show'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
     seen.forEach(t => io.observe(t));
+  }
+
+  // Brasas subindo no topo, como faíscas de lamparina
+  if (!reduce) {
+    const cv = $('#embers'), cx = cv.getContext('2d'), hero = $('.hero');
+    let W = 0, H = 0, run = true, parts = [];
+    const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = hero.clientWidth; H = hero.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+    const spawn = y => ({ x: W * (.45 + Math.random() * .55), y: y ?? H + 10, r: .8 + Math.random() * 2.2, v: .25 + Math.random() * .6, life: 0, max: 300 + Math.random() * 400, sw: Math.random() * 6.28 });
+    size(); parts = Array.from({ length: 38 }, () => spawn(Math.random() * H));
+    const ro = new ResizeObserver(size); ro.observe(hero);
+    const vis = new IntersectionObserver(es => { const was = run; run = es[0].isIntersecting; if (run && !was) requestAnimationFrame(loop); }); vis.observe(hero);
+    function loop() {
+      if (!run) return;
+      cx.clearRect(0, 0, W, H);
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i]; p.life++; p.y -= p.v; p.sw += .02; p.x += Math.sin(p.sw) * .35;
+        const t = p.life / p.max, al = t < .15 ? t / .15 : Math.max(0, 1 - (t - .15) / .85);
+        const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+        g.addColorStop(0, `rgba(255,214,150,${.9 * al})`); g.addColorStop(.4, `rgba(233,150,80,${.35 * al})`); g.addColorStop(1, 'rgba(233,150,80,0)');
+        cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, p.r * 4, 0, 6.29); cx.fill();
+        if (p.life > p.max || p.y < -20) parts[i] = spawn();
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
   }
 
   // Pétalas no Florescer
@@ -627,7 +703,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
     const mid = innerHeight * .5; let active = secs[0];
     for (const s of secs) { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) active = s; }
     if (active !== cur) { cur = active; root.style.setProperty('--cur-bg', active.dataset.bg); root.style.setProperty('--cur-ink', active.dataset.ink);
-      const id = active.id === 'meianoite' ? 'lamparinas' : active.id === 'livros' ? '' : active.id; links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id)); }
+      const id = ['florescer', 'transformadas', 'meianoite', 'lamparinas'].includes(active.id) ? 'livros' : active.id; links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id)); }
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
     nav.classList.toggle('sc', scrollY > 10);
